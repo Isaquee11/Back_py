@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardapio - Pizzaria do Isaque</title>
+    <link rel="stylesheet" href="/static/css/global.css">
+    <link rel="stylesheet" href="/static/css/cardapio.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/">
+            <span class="brand-mark">P</span>
+            <div>
+                <strong>Pizzaria do Isaque</strong>
+                <small>Escolha seu pedido</small>
+            </div>
+        </a>
+
+        <nav class="nav-links">
+            <a href="/" data-nav="inicio">Inicio</a>
+            <a href="/cardapio" data-nav="cardapio">Cardapio</a>
+            <a href="/pedidos" data-nav="pedidos">Pedidos</a>
+        </nav>
+
+        <a class="cart-button" href="/carrinho">Carrinho <span data-cart-count>0</span></a>
+    </header>
+
+    <main class="catalog-page">
+        <section class="page-title">
+            <span>Cardapio</span>
+            <h1>Monte seu pedido</h1>
+            <p>Pizzas, combos e bebidas organizados para escolher rapido.</p>
+        </section>
+
+        <section class="catalog-layout">
+            <aside class="filter-panel">
+                <h2>Categorias</h2>
+                <button class="filter-link active" type="button" data-category="todos">Todos</button>
+                <button class="filter-link" type="button" data-category="pizza">Pizzas</button>
+                <button class="filter-link" type="button" data-category="combo">Combos</button>
+                <button class="filter-link" type="button" data-category="bebida">Bebidas</button>
+                <button class="filter-link" type="button" data-category="sobremesa">Sobremesas</button>
+            </aside>
+
+            <section class="catalog-content">
+                <div class="catalog-toolbar">
+                    <label class="catalog-search">
+                        <input type="search" placeholder="Buscar no cardapio" data-catalog-search>
+                    </label>
+                    <select aria-label="Ordenar cardapio" data-catalog-sort>
+                        <option value="popular">Mais populares</option>
+                        <option value="price-asc">Menor preco</option>
+                        <option value="price-desc">Maior preco</option>
+                    </select>
+                </div>
+
+                <div class="pizza-grid catalog-grid" data-catalog-products></div>
+            </section>
+        </section>
+    </main>
+    <script src="/static/js/global.js"></script>
+    <script src="/static/js/cardapio.js"></script>
+</body>
+</html>

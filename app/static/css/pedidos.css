@@ -1,0 +1,2 @@
+/* Estilos específicos dos pedidos */
+.orders-page .orders-layout { grid-template-columns: repeat(3, minmax(0, 1fr)); }

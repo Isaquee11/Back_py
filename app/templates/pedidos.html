@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedidos - Pizzaria do Isaque</title>
+    <link rel="stylesheet" href="/static/css/global.css">
+    <link rel="stylesheet" href="/static/css/pedidos.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/">
+            <span class="brand-mark">P</span>
+            <div>
+                <strong>Pizzaria do Isaque</strong>
+                <small>Acompanhe seus pedidos</small>
+            </div>
+        </a>
+
+        <nav class="nav-links">
+            <a href="/" data-nav="inicio">Inicio</a>
+            <a href="/cardapio" data-nav="cardapio">Cardapio</a>
+            <a href="/pedidos" data-nav="pedidos">Pedidos</a>
+        </nav>
+
+        <a class="cart-button" href="/carrinho">Carrinho <span data-cart-count>0</span></a>
+    </header>
+
+    <main class="orders-page">
+        <section class="page-title">
+            <span>Pedidos</span>
+            <h1>Status dos seus pedidos</h1>
+            <p>Acompanhe o andamento dos pedidos enviados pelo carrinho.</p>
+        </section>
+
+        <section class="orders-layout" data-orders-list></section>
+    </main>
+    <script src="/static/js/global.js"></script>
+    <script src="/static/js/pedidos.js"></script>
+</body>
+</html>

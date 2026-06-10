@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carrinho - Pizzaria do Isaque</title>
+    <link rel="stylesheet" href="/static/css/global.css">
+    <link rel="stylesheet" href="/static/css/carrinho.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/">
+            <span class="brand-mark">P</span>
+            <div>
+                <strong>Pizzaria do Isaque</strong>
+                <small>Revise seu pedido</small>
+            </div>
+        </a>
+
+        <nav class="nav-links">
+            <a href="/" data-nav="inicio">Inicio</a>
+            <a href="/cardapio" data-nav="cardapio">Cardapio</a>
+            <a href="/pedidos" data-nav="pedidos">Pedidos</a>
+        </nav>
+
+        <a class="cart-button" href="/carrinho">Carrinho <span data-cart-count>0</span></a>
+    </header>
+
+    <main class="cart-page">
+        <section class="cart-header">
+            <span>Seu carrinho</span>
+            <h1>Confira os itens antes de finalizar</h1>
+            <p>Voce ainda pode ajustar as quantidades ou voltar ao cardapio para escolher mais sabores.</p>
+        </section>
+
+        <section class="cart-layout">
+            <div class="cart-items" data-cart-items>
+                <a class="back-link" href="/cardapio">Adicionar mais itens</a>
+            </div>
+
+            <aside class="order-summary">
+                <h2>Resumo do pedido</h2>
+
+                <div class="summary-row">
+                    <span>Subtotal</span>
+                    <strong id="cart-subtotal">R$ 74,80</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Entrega</span>
+                    <strong id="delivery-price">R$ 6,00</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Desconto</span>
+                    <strong class="discount" id="discount-price">- R$ 5,00</strong>
+                </div>
+
+                <div class="summary-total">
+                    <span>Total</span>
+                    <strong id="cart-total">R$ 75,80</strong>
+                </div>
+
+                <label class="coupon-box">
+                    Cupom
+                    <input type="text" placeholder="Digite seu cupom">
+                </label>
+
+                <button class="checkout-button" type="button" data-checkout>Finalizar pedido</button>
+            </aside>
+        </section>
+    </main>
+    <script src="/static/js/global.js"></script>
+    <script src="/static/js/carrinho.js"></script>
+</body>
+</html>

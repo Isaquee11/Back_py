@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizzaria do Isaque | Delivery de Pizza</title>
+    <meta name="description" content="As melhores pizzas da cidade com entrega rapida, ingredientes selecionados e sabor incomparavel.">
+    <link rel="stylesheet" href="/static/css/global.css">
+    <link rel="stylesheet" href="/static/css/home.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+<body>
+    <div class="promo-bar">
+        Frete gratis para pedidos acima de R$ 50,00
+    </div>
+
+    <header class="topbar">
+        <a class="brand" href="/">
+            <div class="brand-mark">
+                <i class="fas fa-pizza-slice"></i>
+            </div>
+            <div>
+                <strong>Pizzaria do Isaque</strong>
+                <small>Pizza artesanal feita com paixao</small>
+            </div>
+        </a>
+
+        <nav class="nav-links">
+            <a href="/" class="active" data-nav="inicio">Inicio</a>
+            <a href="/cardapio" data-nav="cardapio">Cardapio</a>
+            <a href="/pedidos" data-nav="pedidos">Pedidos</a>
+        </nav>
+
+        <a class="cart-button" href="/carrinho">
+            <i class="fas fa-shopping-cart"></i>
+            Carrinho
+            <span data-cart-count>0</span>
+        </a>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <span class="tag">Aberto Agora</span>
+                <h1>A pizza perfeita para qualquer momento.</h1>
+                <p>
+                    Massa artesanal, ingredientes selecionados e entrega rapida.
+                    Faca seu pedido e receba sua pizza quentinha sem sair de casa.
+                </p>
+
+                <form class="search-box" data-search-form>
+                    <input type="search" placeholder="Buscar pizza, bebida ou combo..." data-search-input>
+                    <button type="submit">
+                        <i class="fas fa-search"></i>
+                        Buscar
+                    </button>
+                </form>
+
+                <div class="hero-actions">
+                    <a href="/cardapio" class="btn-primary">Ver Cardapio</a>
+                    <a href="/pedidos" class="btn-secondary">Acompanhar Pedido</a>
+                </div>
+            </div>
+
+            <div class="deal-card">
+                <span>Oferta Especial</span>
+                <strong>2 Pizzas Grandes</strong>
+                <p>A partir de R$ 59,90</p>
+                <small>Valido somente hoje</small>
+            </div>
+        </section>
+
+        <section class="benefits">
+            <article class="benefit-card">
+                <i class="fas fa-motorcycle"></i>
+                <h3>Entrega Rapida</h3>
+                <p>Receba seu pedido em poucos minutos.</p>
+            </article>
+
+            <article class="benefit-card">
+                <i class="fas fa-pizza-slice"></i>
+                <h3>Ingredientes Frescos</h3>
+                <p>Qualidade garantida em cada pizza.</p>
+            </article>
+
+            <article class="benefit-card">
+                <i class="fas fa-credit-card"></i>
+                <h3>Pagamento Facil</h3>
+                <p>Pix, cartao e dinheiro.</p>
+            </article>
+        </section>
+
+        <section class="categories">
+            <button class="category active" type="button" data-home-category="todos">Todos</button>
+            <button class="category" type="button" data-home-category="pizza">Pizzas</button>
+            <button class="category" type="button" data-home-category="combo">Combos</button>
+            <button class="category" type="button" data-home-category="bebida">Bebidas</button>
+            <button class="category" type="button" data-home-category="sobremesa">Sobremesas</button>
+        </section>
+
+        <section class="menu-section">
+            <div class="section-heading">
+                <div>
+                    <span>Mais Pedidas</span>
+                    <h2>Sabores favoritos dos clientes</h2>
+                </div>
+                <a href="/cardapio">Ver Cardapio Completo</a>
+            </div>
+
+            <div class="pizza-grid" data-featured-products></div>
+        </section>
+
+        <section class="stats">
+            <div class="stat">
+                <strong>+5.000</strong>
+                <span>Pedidos Entregues</span>
+            </div>
+            <div class="stat">
+                <strong>4.9</strong>
+                <span>Avaliacao Media</span>
+            </div>
+            <div class="stat">
+                <strong>15 min</strong>
+                <span>Tempo Medio</span>
+            </div>
+            <div class="stat">
+                <strong>100%</strong>
+                <span>Satisfacao</span>
+            </div>
+        </section>
+
+        <section class="testimonials">
+            <div class="section-heading">
+                <div>
+                    <span>Avaliacoes</span>
+                    <h2>O que nossos clientes dizem</h2>
+                </div>
+            </div>
+
+            <div class="testimonial-grid">
+                <article class="testimonial">
+                    <div class="stars">5 estrelas</div>
+                    <p>Melhor pizza que ja pedi. Chegou super rapida e quentinha.</p>
+                    <strong>Maria Silva</strong>
+                </article>
+
+                <article class="testimonial">
+                    <div class="stars">5 estrelas</div>
+                    <p>Atendimento excelente e ingredientes de qualidade.</p>
+                    <strong>Joao Pedro</strong>
+                </article>
+
+                <article class="testimonial">
+                    <div class="stars">5 estrelas</div>
+                    <p>Massa perfeita e recheio muito caprichado.</p>
+                    <strong>Ana Clara</strong>
+                </article>
+            </div>
+        </section>
+
+        <section class="cta">
+            <h2>Esta com fome?</h2>
+            <p>Faca seu pedido agora mesmo e receba sua pizza em poucos minutos.</p>
+            <a href="/cardapio" class="btn-primary">Pedir Agora</a>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>Pizzaria do Isaque</h3>
+                <p>Pizza artesanal preparada com ingredientes selecionados e muito sabor.</p>
+            </div>
+
+            <div>
+                <h4>Navegacao</h4>
+                <ul>
+                    <li><a href="/">Inicio</a></li>
+                    <li><a href="/cardapio">Cardapio</a></li>
+                    <li><a href="/pedidos">Pedidos</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4>Contato</h4>
+                <ul>
+                    <li>(88) 99999-9999</li>
+                    <li>contato@pizzariadoisaque.com</li>
+                    <li>Seg a Dom - 18h as 23h</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            2026 Pizzaria do Isaque - Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <a href="https://wa.me/5588999999999" target="_blank" class="whatsapp-button" aria-label="Chamar no WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="/static/js/global.js"></script>
+    <script src="/static/js/home.js"></script>
+</body>
+</html>

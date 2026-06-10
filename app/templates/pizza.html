@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pizza - Pizzaria do Isaque</title>
+    <link rel="stylesheet" href="/static/css/global.css">
+    <link rel="stylesheet" href="/static/css/pizza.css">
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="/">
+            <span class="brand-mark">P</span>
+            <div>
+                <strong>Pizzaria do Isaque</strong>
+                <small>Detalhes do sabor</small>
+            </div>
+        </a>
+
+        <nav class="nav-links">
+            <a href="/" data-nav="inicio">Inicio</a>
+            <a href="/cardapio" data-nav="cardapio">Cardapio</a>
+            <a href="/pedidos" data-nav="pedidos">Pedidos</a>
+        </nav>
+
+        <a class="cart-button" href="/carrinho">Carrinho <span data-cart-count>0</span></a>
+    </header>
+
+    <main class="product-page">
+        <section class="product-layout">
+            <div class="product-photo" data-product-photo></div>
+
+            <div class="product-info">
+                <a class="back-link compact" href="/cardapio">Voltar ao cardapio</a>
+                <span class="tag product-tag" data-product-tag>Mais pedida</span>
+                <h1 data-product-name></h1>
+                <p data-product-description></p>
+
+                <div class="option-group">
+                    <h2>Tamanho</h2>
+                    <label><input type="radio" name="size" value="Grande" checked> Grande - 8 pedacos</label>
+                    <label><input type="radio" name="size" value="Media"> Media - 6 pedacos</label>
+                    <label><input type="radio" name="size" value="Broto"> Broto - 4 pedacos</label>
+                </div>
+
+                <div class="option-group">
+                    <h2>Adicionais</h2>
+                    <label><input type="checkbox" data-extra value="Borda recheada" data-extra-price="8"> Borda recheada + R$ 8,00</label>
+                    <label><input type="checkbox" data-extra value="Queijo extra" data-extra-price="6"> Queijo extra + R$ 6,00</label>
+                    <label><input type="checkbox" data-extra value="Azeitona extra" data-extra-price="3"> Azeitona extra + R$ 3,00</label>
+                </div>
+
+                <label class="notes-field">
+                    Observacoes
+                    <textarea placeholder="Ex: sem cebola, cortar em 12 pedacos" data-product-notes></textarea>
+                </label>
+
+                <div class="product-buy">
+                    <strong data-product-price></strong>
+                    <button class="checkout-button product-button" type="button" data-product-add>Adicionar ao carrinho</button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <script src="/static/js/global.js"></script>
+    <script src="/static/js/pizza.js"></script>
+</body>
+</html>
