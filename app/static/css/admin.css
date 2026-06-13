@@ -1,0 +1,272 @@
+.admin-body {
+    background: #f4f5f7;
+}
+
+.admin-topbar {
+    align-items: center;
+    background: #ffffff;
+    border-bottom: 1px solid #e8e9ec;
+    display: flex;
+    gap: 24px;
+    justify-content: space-between;
+    min-height: 76px;
+    padding: 14px 7%;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.admin-nav a.active {
+    color: #ea1d2c;
+}
+
+.admin-shell {
+    margin: 0 auto;
+    max-width: 1180px;
+    padding: 30px 0 56px;
+    width: 86%;
+}
+
+.admin-heading {
+    align-items: end;
+    display: flex;
+    gap: 20px;
+    justify-content: space-between;
+    margin-bottom: 22px;
+}
+
+.admin-heading span,
+.form-title span {
+    color: #ea1d2c;
+    font-weight: 800;
+}
+
+.admin-heading h1 {
+    font-size: 34px;
+    margin-top: 6px;
+}
+
+.admin-heading p {
+    color: #666666;
+    line-height: 1.5;
+    margin-top: 8px;
+}
+
+.admin-layout {
+    align-items: start;
+    display: grid;
+    gap: 22px;
+    grid-template-columns: 380px minmax(0, 1fr);
+}
+
+.admin-form,
+.admin-list-panel,
+.admin-pizza-card {
+    background: #ffffff;
+    border: 1px solid #e8e9ec;
+    border-radius: 8px;
+}
+
+.admin-form {
+    display: grid;
+    gap: 16px;
+    padding: 20px;
+    position: sticky;
+    top: 98px;
+}
+
+.form-title,
+.admin-card-actions,
+.admin-toolbar {
+    align-items: center;
+    display: flex;
+    gap: 12px;
+    justify-content: space-between;
+}
+
+.admin-form label,
+.admin-toolbar label {
+    color: #555555;
+    display: grid;
+    gap: 8px;
+    font-weight: 800;
+}
+
+.admin-form input,
+.admin-form textarea,
+.admin-form select,
+.admin-toolbar input,
+.admin-toolbar select {
+    background: #ffffff;
+    border: 1px solid #d8dbe2;
+    border-radius: 8px;
+    min-height: 44px;
+    outline: 0;
+    padding: 10px 12px;
+    width: 100%;
+}
+
+.admin-form textarea {
+    min-height: 96px;
+    resize: vertical;
+}
+
+.form-grid {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: 1fr 1fr;
+}
+
+.toggle-row {
+    align-items: center;
+    display: flex !important;
+    gap: 10px;
+}
+
+.toggle-row input {
+    min-height: 0;
+    width: auto;
+}
+
+.admin-primary,
+.admin-secondary,
+.admin-danger,
+.admin-link-button {
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 800;
+    min-height: 42px;
+    padding: 0 16px;
+}
+
+.admin-primary {
+    background: #ea1d2c;
+    color: #ffffff;
+}
+
+.admin-primary.full {
+    width: 100%;
+}
+
+.admin-secondary {
+    background: #fff1f2;
+    color: #ea1d2c;
+}
+
+.admin-danger {
+    background: #202020;
+    color: #ffffff;
+}
+
+.admin-link-button {
+    background: transparent;
+    color: #777777;
+    min-height: auto;
+    padding: 0;
+}
+
+.admin-list-panel {
+    padding: 18px;
+}
+
+.admin-toolbar {
+    align-items: end;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 180px;
+    margin-bottom: 16px;
+}
+
+.admin-list {
+    display: grid;
+    gap: 14px;
+}
+
+.admin-pizza-card {
+    align-items: center;
+    display: grid;
+    gap: 16px;
+    grid-template-columns: 96px minmax(0, 1fr) auto;
+    padding: 14px;
+}
+
+.admin-thumb {
+    aspect-ratio: 1;
+    background-position: center;
+    background-size: cover;
+    border-radius: 8px;
+}
+
+.admin-pizza-card h2 {
+    font-size: 20px;
+}
+
+.admin-pizza-card p {
+    color: #666666;
+    line-height: 1.4;
+    margin-top: 6px;
+}
+
+.admin-meta {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.admin-price {
+    color: #ea1d2c;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.admin-status {
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 800;
+    padding: 6px 10px;
+}
+
+.admin-status.available {
+    background: #e9f8ef;
+    color: #12823b;
+}
+
+.admin-status.hidden {
+    background: #f1f1f1;
+    color: #777777;
+}
+
+@media (max-width: 960px) {
+    .admin-layout,
+    .admin-toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-form {
+        position: static;
+    }
+}
+
+@media (max-width: 720px) {
+    .admin-topbar,
+    .admin-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-shell {
+        width: 90%;
+    }
+
+    .admin-pizza-card {
+        align-items: start;
+        grid-template-columns: 78px minmax(0, 1fr);
+    }
+
+    .admin-card-actions {
+        grid-column: 1 / -1;
+        justify-content: flex-start;
+    }
+}

@@ -1,3 +1,1 @@
-document.addEventListener('DOMContentLoaded', () => {
-    window.initApp?.();
-});
+// Page-specific behavior can be added here.

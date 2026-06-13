@@ -3,7 +3,7 @@ from sqlalchemy.orm import Session
 
 from app.database.connection import get_db
 from app.models.pizza import Pizza
-from schemas.pizza import (
+from app.schemas.pizza import (
     PizzaCreate,
     PizzaResponse,
     PizzaUpdate

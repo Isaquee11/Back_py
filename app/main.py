@@ -1,10 +1,11 @@
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
-from routes.pizzas import router as pizzas_router
 
-from database.connection import Base, engine
-from models import pizza
-from routes.paginas import router as paginas_router
+from app.database.connection import Base, engine
+from app.models import pizza
+from app.routes.admin_pages import router as admin_pages_router
+from app.routes.client_pages import router as client_pages_router
+from app.routes.pizzas import router as pizzas_router
 
 Base.metadata.create_all(bind=engine)
 
@@ -16,8 +17,10 @@ app = FastAPI(
 
 app.mount("/static", StaticFiles(directory="app/static"), name="static")
 
-app.include_router(paginas_router)
+app.include_router(client_pages_router)
+app.include_router(admin_pages_router)
 app.include_router(pizzas_router)
+
 
 @app.get("/health")
 def health():

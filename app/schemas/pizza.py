@@ -26,9 +26,3 @@ class PizzaUpdate(BaseModel):
     preco: float | None = None
     imagem: str | None = None
     disponivel: bool | None = None
-    
-from schemas.pizza import (
-    PizzaCreate,
-    PizzaResponse,
-    PizzaUpdate
-)

@@ -101,6 +101,9 @@ let catalogState = {
     sort: "popular"
 };
 let homeCategory = "todos";
+let appInitialized = false;
+let globalEventsBound = false;
+let productPageBound = false;
 
 function readStorage(key, fallback) {
     try {
@@ -114,6 +117,20 @@ function writeStorage(key, value) {
     localStorage.setItem(key, JSON.stringify(value));
 }
 
+function escapeHtml(value) {
+    return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#039;");
+}
+
+function safeCssClass(value, fallback = "margherita") {
+    const cssClass = String(value || fallback).toLowerCase();
+    return /^[a-z0-9_-]+$/.test(cssClass) ? cssClass : fallback;
+}
+
 function normalizeProduct(product) {
     const id = String(product.id || product.slug || product.nome || product.name).toLowerCase().replace(/\s+/g, "-");
 
@@ -123,7 +140,8 @@ function normalizeProduct(product) {
         descricao: product.descricao || product.description || "",
         preco: Number(product.preco || product.price || 0),
         categoria: product.categoria || product.category || "pizza",
-        imagemClasse: product.imagemClasse || product.imageClass || product.imagem || "margherita",
+        imagemClasse: safeCssClass(product.imagemClasse || product.imageClass || product.imagem),
+        disponivel: product.disponivel !== false,
         destaque: Boolean(product.destaque || product.featured),
         popularidade: Number(product.popularidade || product.popularity || 99)
     };
@@ -138,7 +156,9 @@ async function loadProducts() {
 
         const data = await response.json();
         if (Array.isArray(data) && data.length) {
-            products = data.map(normalizeProduct);
+            products = data
+                .map(normalizeProduct)
+                .filter((product) => product.disponivel);
         }
     } catch {
         products = [...fallbackProducts];
@@ -146,7 +166,15 @@ async function loadProducts() {
 }
 
 function getCart() {
-    return readStorage(CART_KEY, []);
+    return readStorage(CART_KEY, [])
+        .filter((item) => item && item.key && item.id)
+        .map((item) => ({
+            ...item,
+            preco: Number(item.preco || 0),
+            quantidade: Math.max(Number(item.quantidade || 1), 1),
+            extras: Array.isArray(item.extras) ? item.extras : [],
+            imagemClasse: safeCssClass(item.imagemClasse)
+        }));
 }
 
 function saveCart(cart) {
@@ -230,14 +258,19 @@ function addToCart(productId, options = {}) {
 function createProductCard(product) {
     const article = document.createElement("article");
     article.className = "pizza-card";
+    const id = encodeURIComponent(product.id);
+    const name = escapeHtml(product.nome);
+    const description = escapeHtml(product.descricao);
+    const imageClass = safeCssClass(product.imagemClasse);
+
     article.innerHTML = `
-        <a href="/pizza?id=${product.id}" class="pizza-image ${product.imagemClasse}" aria-label="Ver ${product.nome}"></a>
+        <a href="/pizza?id=${id}" class="pizza-image ${imageClass}" aria-label="Ver ${name}"></a>
         <div class="pizza-info">
-            <a href="/pizza?id=${product.id}"><h3>${product.nome}</h3></a>
-            <p>${product.descricao}</p>
+            <a href="/pizza?id=${id}"><h3>${name}</h3></a>
+            <p>${description}</p>
             <div class="price-row">
                 <strong>${money.format(product.preco)}</strong>
-                <button class="add-button" type="button" data-add-product="${product.id}">Adicionar</button>
+                <button class="add-button" type="button" data-add-product="${escapeHtml(product.id)}">Adicionar</button>
             </div>
         </div>
     `;
@@ -324,7 +357,13 @@ function renderProductPage() {
     document.querySelector("[data-product-description]").textContent = product.descricao;
     document.querySelector("[data-product-price]").textContent = money.format(product.preco);
     document.querySelector("[data-product-tag]").textContent = product.destaque ? "Mais pedida" : "Cardapio";
-    photo.className = `product-photo ${product.imagemClasse}`;
+    photo.className = `product-photo ${safeCssClass(product.imagemClasse)}`;
+
+    if (productPageBound) {
+        return;
+    }
+
+    productPageBound = true;
 
     document.querySelector("[data-product-add]").addEventListener("click", () => {
         const tamanho = document.querySelector("input[name='size']:checked").value;
@@ -375,13 +414,17 @@ function renderCart() {
                 ...item.extras.map((extra) => extra.nome),
                 item.observacoes ? `Obs: ${item.observacoes}` : ""
             ].filter(Boolean).join(" | ");
+            const key = escapeHtml(item.key);
+            const name = escapeHtml(item.nome);
+            const detailsText = escapeHtml(details);
+            const imageClass = safeCssClass(item.imagemClasse);
 
             return `
-                <article class="cart-item" data-cart-key="${item.key}">
-                    <div class="cart-thumb ${item.imagemClasse}"></div>
+                <article class="cart-item" data-cart-key="${key}">
+                    <div class="cart-thumb ${imageClass}"></div>
                     <div class="cart-item-info">
-                        <h2>${item.nome}</h2>
-                        <p>${details}</p>
+                        <h2>${name}</h2>
+                        <p>${detailsText}</p>
                         <div class="quantity-control">
                             <button type="button" data-cart-action="decrease">-</button>
                             <strong>${item.quantidade}</strong>
@@ -526,6 +569,12 @@ function renderOrders() {
 }
 
 function bindGlobalEvents() {
+    if (globalEventsBound) {
+        return;
+    }
+
+    globalEventsBound = true;
+
     document.addEventListener("click", (event) => {
         const addButton = event.target.closest("[data-add-product]");
         const categoryButton = event.target.closest("[data-category]");
@@ -533,6 +582,7 @@ function bindGlobalEvents() {
         const cartButton = event.target.closest("[data-cart-action]");
 
         if (addButton) {
+            event.preventDefault();
             addToCart(addButton.dataset.addProduct);
         }
 
@@ -552,6 +602,9 @@ function bindGlobalEvents() {
 
         if (cartButton) {
             const item = cartButton.closest("[data-cart-key]");
+            if (!item) {
+                return;
+            }
             changeCartItem(item.dataset.cartKey, cartButton.dataset.cartAction);
         }
     });
@@ -609,6 +662,11 @@ function markActiveNavigation() {
 }
 
 async function init() {
+    if (appInitialized) {
+        return;
+    }
+
+    appInitialized = true;
     bindGlobalEvents();
     markActiveNavigation();
     await loadProducts();
@@ -622,4 +680,9 @@ async function init() {
 }
 
 window.initApp = init;
-init();
+
+if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init, { once: true });
+} else {
+    init();
+}

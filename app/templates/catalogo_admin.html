@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Cardapio | Pizzaria do Isaque</title>
+    <meta name="description" content="Area administrativa da Pizzaria do Isaque para gerenciar o cardapio.">
+    <link rel="stylesheet" href="/static/css/global.css">
+    <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body class="admin-body">
+    <header class="admin-topbar">
+        <a class="brand" href="/admin/cardapio">
+            <span class="brand-mark">A</span>
+            <div>
+                <strong>Area Administrativa</strong>
+                <small>Pizzaria do Isaque</small>
+            </div>
+        </a>
+
+        <nav class="nav-links admin-nav">
+            <a href="/admin/cardapio" class="active" data-admin-nav="cardapio">Cardapio</a>
+            <a href="/" target="_blank" rel="noopener">Ver loja</a>
+        </nav>
+    </header>
+
+    <main class="admin-shell">
+        <section class="admin-heading">
+            <div>
+                <span>Administrador</span>
+                <h1>Gerenciar cardapio</h1>
+                <p>Cadastre novos sabores, ajuste precos e controle o que aparece para os clientes.</p>
+            </div>
+            <button class="admin-primary" type="button" data-new-pizza>Nova pizza</button>
+        </section>
+
+        <section class="admin-layout">
+            <form class="admin-form" data-admin-form>
+                <input type="hidden" data-pizza-id>
+
+                <div class="form-title">
+                    <span data-form-mode>Nova pizza</span>
+                    <button type="button" class="admin-link-button" data-cancel-edit>Limpar</button>
+                </div>
+
+                <label>
+                    Nome
+                    <input type="text" data-field="nome" placeholder="Ex: Calabresa acebolada" required>
+                </label>
+
+                <label>
+                    Descricao
+                    <textarea data-field="descricao" placeholder="Ingredientes principais" required></textarea>
+                </label>
+
+                <div class="form-grid">
+                    <label>
+                        Preco
+                        <input type="number" data-field="preco" min="0" step="0.01" placeholder="39.90" required>
+                    </label>
+
+                    <label>
+                        Imagem
+                        <select data-field="imagem">
+                            <option value="margherita">Margherita</option>
+                            <option value="calabresa">Calabresa</option>
+                            <option value="portuguesa">Portuguesa</option>
+                            <option value="quatro-queijos">Quatro queijos</option>
+                            <option value="frango">Frango</option>
+                            <option value="combo">Combo</option>
+                            <option value="bebida">Bebida</option>
+                            <option value="sobremesa">Sobremesa</option>
+                        </select>
+                    </label>
+                </div>
+
+                <label class="toggle-row">
+                    <input type="checkbox" data-field="disponivel" checked>
+                    Disponivel para clientes
+                </label>
+
+                <button class="admin-primary full" type="submit">Salvar pizza</button>
+            </form>
+
+            <section class="admin-list-panel">
+                <div class="admin-toolbar">
+                    <label>
+                        Buscar
+                        <input type="search" data-admin-search placeholder="Nome ou descricao">
+                    </label>
+                    <select data-admin-status>
+                        <option value="todos">Todos</option>
+                        <option value="disponiveis">Disponiveis</option>
+                        <option value="indisponiveis">Indisponiveis</option>
+                    </select>
+                </div>
+
+                <div class="admin-list" data-admin-pizzas></div>
+            </section>
+        </section>
+    </main>
+
+    <script src="/static/js/global.js"></script>
+    <script src="/static/js/admin.js"></script>
+</body>
+</html>
