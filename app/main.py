@@ -1,10 +1,10 @@
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
-from app.routes.pizzas import router as pizzas_router
+from routes.pizzas import router as pizzas_router
 
-from app.database.connection import Base, engine
-from app.models import pizza
-from app.routes.paginas import router as paginas_router
+from database.connection import Base, engine
+from models import pizza
+from routes.paginas import router as paginas_router
 
 Base.metadata.create_all(bind=engine)
 

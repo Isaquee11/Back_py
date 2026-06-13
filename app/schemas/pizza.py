@@ -27,7 +27,7 @@ class PizzaUpdate(BaseModel):
     imagem: str | None = None
     disponivel: bool | None = None
     
-from app.schemas.pizza import (
+from schemas.pizza import (
     PizzaCreate,
     PizzaResponse,
     PizzaUpdate
