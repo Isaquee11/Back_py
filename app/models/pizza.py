@@ -11,4 +11,7 @@ class Pizza(Base):
     descricao = Column(String, nullable=False)
     preco = Column(Float, nullable=False)
     imagem = Column(String, nullable=True)
+    categoria = Column(String, nullable=False, default="pizza")
+    destaque = Column(Boolean, default=False)
+    popularidade = Column(Integer, default=99)
     disponivel = Column(Boolean, default=True)

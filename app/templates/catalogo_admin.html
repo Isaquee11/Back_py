@@ -20,6 +20,7 @@
 
         <nav class="nav-links admin-nav">
             <a href="/admin/cardapio" class="active" data-admin-nav="cardapio">Cardapio</a>
+            <a href="/admin/pedidos" data-admin-nav="pedidos">Pedidos</a>
             <a href="/" target="_blank" rel="noopener">Ver loja</a>
         </nav>
     </header>
@@ -74,9 +75,31 @@
                     </label>
                 </div>
 
+                <div class="form-grid">
+                    <label>
+                        Categoria
+                        <select data-field="categoria">
+                            <option value="pizza">Pizza</option>
+                            <option value="combo">Combo</option>
+                            <option value="bebida">Bebida</option>
+                            <option value="sobremesa">Sobremesa</option>
+                        </select>
+                    </label>
+
+                    <label>
+                        Ordem
+                        <input type="number" data-field="popularidade" min="1" step="1" value="99">
+                    </label>
+                </div>
+
                 <label class="toggle-row">
                     <input type="checkbox" data-field="disponivel" checked>
                     Disponivel para clientes
+                </label>
+
+                <label class="toggle-row">
+                    <input type="checkbox" data-field="destaque">
+                    Mostrar nos destaques da loja
                 </label>
 
                 <button class="admin-primary full" type="submit">Salvar pizza</button>

@@ -64,6 +64,33 @@
                     <input type="text" placeholder="Digite seu cupom">
                 </label>
 
+                <form class="checkout-form" data-checkout-form>
+                    <label>
+                        Nome
+                        <input type="text" data-checkout-field="cliente_nome" placeholder="Seu nome" required>
+                    </label>
+                    <label>
+                        WhatsApp
+                        <input type="tel" data-checkout-field="cliente_telefone" placeholder="(88) 99999-9999" required>
+                    </label>
+                    <label>
+                        Endereco
+                        <textarea data-checkout-field="endereco" placeholder="Rua, numero, bairro e referencia" required></textarea>
+                    </label>
+                    <label>
+                        Pagamento
+                        <select data-checkout-field="forma_pagamento">
+                            <option value="Pix">Pix</option>
+                            <option value="Cartao">Cartao</option>
+                            <option value="Dinheiro">Dinheiro</option>
+                        </select>
+                    </label>
+                    <label>
+                        Observacoes
+                        <textarea data-checkout-field="observacoes" placeholder="Troco, ponto de referencia ou recado"></textarea>
+                    </label>
+                </form>
+
                 <button class="checkout-button" type="button" data-checkout>Finalizar pedido</button>
             </aside>
         </section>

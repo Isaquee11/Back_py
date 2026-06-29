@@ -6,6 +6,9 @@ class PizzaBase(BaseModel):
     descricao: str
     preco: float
     imagem: str | None = None
+    categoria: str = "pizza"
+    destaque: bool = False
+    popularidade: int = 99
     disponivel: bool = True
 
 
@@ -25,4 +28,7 @@ class PizzaUpdate(BaseModel):
     descricao: str | None = None
     preco: float | None = None
     imagem: str | None = None
+    categoria: str | None = None
+    destaque: bool | None = None
+    popularidade: int | None = None
     disponivel: bool | None = None

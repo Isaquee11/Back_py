@@ -852,6 +852,37 @@ main {
     border-color: #ea1d2c;
 }
 
+.checkout-form {
+    border-top: 1px solid #eeeeee;
+    display: grid;
+    gap: 12px;
+    margin-top: 18px;
+    padding-top: 18px;
+}
+
+.checkout-form label {
+    color: #555555;
+    display: grid;
+    gap: 8px;
+    font-weight: 800;
+}
+
+.checkout-form input,
+.checkout-form select,
+.checkout-form textarea {
+    border: 1px solid #dddddd;
+    border-radius: 8px;
+    min-height: 44px;
+    outline: 0;
+    padding: 12px;
+    width: 100%;
+}
+
+.checkout-form textarea {
+    min-height: 76px;
+    resize: vertical;
+}
+
 .checkout-button {
     background: #ea1d2c;
     border: 0;

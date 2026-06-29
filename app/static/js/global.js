@@ -489,26 +489,46 @@ async function checkout() {
         return;
     }
 
-    const totals = cartTotals(cart);
-    const order = {
-        id: Date.now(),
-        status: "Pedido recebido",
-        total: totals.total,
-        itens: cart,
-        criadoEm: new Date().toISOString()
+    const form = document.querySelector("[data-checkout-form]");
+    const payload = {
+        cliente_nome: document.querySelector("[data-checkout-field='cliente_nome']")?.value.trim(),
+        cliente_telefone: document.querySelector("[data-checkout-field='cliente_telefone']")?.value.trim(),
+        endereco: document.querySelector("[data-checkout-field='endereco']")?.value.trim(),
+        forma_pagamento: document.querySelector("[data-checkout-field='forma_pagamento']")?.value || "Pix",
+        observacoes: document.querySelector("[data-checkout-field='observacoes']")?.value.trim() || "",
+        itens: cart.map((item) => ({
+            id: item.id,
+            nome: item.nome,
+            tamanho: item.tamanho,
+            extras: item.extras,
+            observacoes: item.observacoes,
+            quantidade: item.quantidade,
+            preco: item.preco
+        }))
     };
 
-    try {
-        await fetch(API.orders, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(order)
-        });
-    } catch {
-        // O pedido continua salvo no front ate o backend estar pronto.
+    if (form && !form.reportValidity()) {
+        return;
     }
 
-    saveOrders([order, ...getOrders()]);
+    try {
+        const response = await fetch(API.orders, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+        });
+
+        if (!response.ok) {
+            throw new Error("Pedido recusado");
+        }
+
+        const order = await response.json();
+        saveOrders([order, ...getOrders()].slice(0, 10));
+    } catch {
+        showToast("Nao foi possivel enviar o pedido");
+        return;
+    }
+
     saveCart([]);
     showToast("Pedido enviado");
     window.setTimeout(() => {
@@ -516,13 +536,28 @@ async function checkout() {
     }, 700);
 }
 
-function renderOrders() {
+async function loadOrders() {
+    const localOrders = getOrders();
+    const refreshedOrders = await Promise.all(localOrders.map(async (order) => {
+        try {
+            const response = await fetch(`${API.orders}${order.id}`);
+            return response.ok ? await response.json() : order;
+        } catch {
+            return order;
+        }
+    }));
+
+    saveOrders(refreshedOrders);
+    return refreshedOrders;
+}
+
+async function renderOrders() {
     const container = document.querySelector("[data-orders-list]");
     if (!container) {
         return;
     }
 
-    const orders = getOrders();
+    const orders = await loadOrders();
 
     if (!orders.length) {
         container.innerHTML = `
@@ -536,8 +571,10 @@ function renderOrders() {
     }
 
     container.innerHTML = orders.map((order, index) => {
-        const totalItems = order.itens.reduce((total, item) => total + item.quantidade, 0);
-        const date = new Date(order.criadoEm).toLocaleString("pt-BR", {
+        const itens = order.itens || [];
+        const totalItems = itens.reduce((total, item) => total + item.quantidade, 0);
+        const criadoEm = order.criado_em || order.criadoEm;
+        const date = new Date(criadoEm).toLocaleString("pt-BR", {
             day: "2-digit",
             month: "2-digit",
             hour: "2-digit",
@@ -675,7 +712,7 @@ async function init() {
     renderCatalog();
     renderProductPage();
     renderCart();
-    renderOrders();
+    await renderOrders();
     updateCartCount();
 }
 

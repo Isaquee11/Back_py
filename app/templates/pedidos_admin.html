@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Pedidos | Pizzaria do Isaque</title>
+    <meta name="description" content="Area administrativa da Pizzaria do Isaque para acompanhar pedidos.">
+    <link rel="stylesheet" href="/static/css/global.css">
+    <link rel="stylesheet" href="/static/css/admin.css">
+</head>
+<body class="admin-body">
+    <header class="admin-topbar">
+        <a class="brand" href="/admin/cardapio">
+            <span class="brand-mark">A</span>
+            <div>
+                <strong>Area Administrativa</strong>
+                <small>Pizzaria do Isaque</small>
+            </div>
+        </a>
+
+        <nav class="nav-links admin-nav">
+            <a href="/admin/cardapio" data-admin-nav="cardapio">Cardapio</a>
+            <a href="/admin/pedidos" class="active" data-admin-nav="pedidos">Pedidos</a>
+            <a href="/" target="_blank" rel="noopener">Ver loja</a>
+        </nav>
+    </header>
+
+    <main class="admin-shell">
+        <section class="admin-heading">
+            <div>
+                <span>Pedidos</span>
+                <h1>Acompanhar vendas</h1>
+                <p>Veja os pedidos recebidos, confira dados de entrega e atualize o andamento.</p>
+            </div>
+            <button class="admin-primary" type="button" data-refresh-orders>Atualizar</button>
+        </section>
+
+        <section class="admin-list-panel">
+            <div class="admin-toolbar orders-toolbar">
+                <label>
+                    Buscar
+                    <input type="search" data-order-search placeholder="Cliente, telefone ou endereco">
+                </label>
+                <select data-order-status>
+                    <option value="todos">Todos</option>
+                    <option value="Recebido">Recebidos</option>
+                    <option value="Em preparo">Em preparo</option>
+                    <option value="Saiu para entrega">Saiu para entrega</option>
+                    <option value="Entregue">Entregues</option>
+                    <option value="Cancelado">Cancelados</option>
+                </select>
+            </div>
+
+            <div class="admin-orders" data-admin-orders></div>
+        </section>
+    </main>
+
+    <script src="/static/js/global.js"></script>
+    <script src="/static/js/admin.js"></script>
+</body>
+</html>

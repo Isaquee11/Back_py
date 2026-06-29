@@ -8,6 +8,7 @@ from app.schemas.pizza import (
     PizzaResponse,
     PizzaUpdate
 )
+from app.security import require_admin
 
 router = APIRouter(
     prefix="/api/pizzas",
@@ -15,15 +16,9 @@ router = APIRouter(
 )
 
 
-@router.post("/", response_model=PizzaResponse)
+@router.post("/", response_model=PizzaResponse, dependencies=[Depends(require_admin)])
 def criar_pizza(pizza: PizzaCreate, db: Session = Depends(get_db)):
-    nova_pizza = Pizza(
-        nome=pizza.nome,
-        descricao=pizza.descricao,
-        preco=pizza.preco,
-        imagem=pizza.imagem,
-        disponivel=pizza.disponivel
-    )
+    nova_pizza = Pizza(**pizza.model_dump())
 
     db.add(nova_pizza)
     db.commit()
@@ -48,7 +43,7 @@ def buscar_pizza(pizza_id: int, db: Session = Depends(get_db)):
 
     return pizza
 
-@router.put("/{pizza_id}", response_model=PizzaResponse)
+@router.put("/{pizza_id}", response_model=PizzaResponse, dependencies=[Depends(require_admin)])
 def atualizar_pizza(
     pizza_id: int,
     dados: PizzaUpdate,
@@ -74,7 +69,7 @@ def atualizar_pizza(
 
     return pizza
 
-@router.delete("/{pizza_id}")
+@router.delete("/{pizza_id}", dependencies=[Depends(require_admin)])
 def deletar_pizza(
     pizza_id: int,
     db: Session = Depends(get_db)
