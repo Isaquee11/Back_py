@@ -6,95 +6,12 @@ const API = {
 const CART_KEY = "pizzaria_cart";
 const ORDERS_KEY = "pizzaria_orders";
 
-const fallbackProducts = [
-    {
-        id: "margherita",
-        nome: "Margherita Especial",
-        descricao: "Molho artesanal, mussarela, tomate fresco e manjericao.",
-        preco: 34.9,
-        categoria: "pizza",
-        imagemClasse: "margherita",
-        destaque: true,
-        popularidade: 1
-    },
-    {
-        id: "calabresa",
-        nome: "Calabresa Acebolada",
-        descricao: "Calabresa fatiada, cebola roxa, oregano e mussarela.",
-        preco: 39.9,
-        categoria: "pizza",
-        imagemClasse: "calabresa",
-        destaque: true,
-        popularidade: 2
-    },
-    {
-        id: "portuguesa",
-        nome: "Portuguesa",
-        descricao: "Presunto, ovos, cebola, ervilha, azeitona e queijo derretido.",
-        preco: 42.9,
-        categoria: "pizza",
-        imagemClasse: "portuguesa",
-        destaque: true,
-        popularidade: 3
-    },
-    {
-        id: "quatro-queijos",
-        nome: "Quatro Queijos",
-        descricao: "Mussarela, provolone, parmesao e catupiry cremoso.",
-        preco: 44.9,
-        categoria: "pizza",
-        imagemClasse: "quatro-queijos",
-        destaque: false,
-        popularidade: 4
-    },
-    {
-        id: "frango-catupiry",
-        nome: "Frango com Catupiry",
-        descricao: "Frango desfiado, catupiry, milho e oregano.",
-        preco: 41.9,
-        categoria: "pizza",
-        imagemClasse: "frango",
-        destaque: false,
-        popularidade: 5
-    },
-    {
-        id: "combo-familia",
-        nome: "Combo Familia",
-        descricao: "Duas pizzas grandes, refrigerante 2L e borda recheada.",
-        preco: 79.9,
-        categoria: "combo",
-        imagemClasse: "combo",
-        destaque: false,
-        popularidade: 6
-    },
-    {
-        id: "refrigerante-2l",
-        nome: "Refrigerante 2L",
-        descricao: "Bebida gelada para acompanhar seu pedido.",
-        preco: 12.9,
-        categoria: "bebida",
-        imagemClasse: "bebida",
-        destaque: false,
-        popularidade: 7
-    },
-    {
-        id: "brownie",
-        nome: "Brownie da Casa",
-        descricao: "Brownie macio com calda de chocolate.",
-        preco: 15.9,
-        categoria: "sobremesa",
-        imagemClasse: "sobremesa",
-        destaque: false,
-        popularidade: 8
-    }
-];
-
 const money = new Intl.NumberFormat("pt-BR", {
     style: "currency",
     currency: "BRL"
 });
 
-let products = [...fallbackProducts];
+let products = [];
 let catalogState = {
     category: "todos",
     search: "",
@@ -151,17 +68,16 @@ async function loadProducts() {
     try {
         const response = await fetch(API.products);
         if (!response.ok) {
+            products = [];
             return;
         }
 
         const data = await response.json();
-        if (Array.isArray(data) && data.length) {
-            products = data
-                .map(normalizeProduct)
-                .filter((product) => product.disponivel);
-        }
+        products = Array.isArray(data)
+            ? data.map(normalizeProduct).filter((product) => product.disponivel)
+            : [];
     } catch {
-        products = [...fallbackProducts];
+        products = [];
     }
 }
 
@@ -191,7 +107,7 @@ function saveOrders(orders) {
 }
 
 function getProductById(id) {
-    return products.find((product) => product.id === id) || products[0];
+    return products.find((product) => product.id === id) || null;
 }
 
 function updateCartCount() {
@@ -222,6 +138,11 @@ function showToast(message) {
 
 function addToCart(productId, options = {}) {
     const product = getProductById(productId);
+    if (!product) {
+        showToast("Produto indisponivel");
+        return;
+    }
+
     const cart = getCart();
     const extras = options.extras || [];
     const extrasTotal = extras.reduce((total, extra) => total + extra.preco, 0);
@@ -284,8 +205,8 @@ function renderProductList(container, items) {
     if (!items.length) {
         container.innerHTML = `
             <article class="empty-state full-width">
-                <h2>Nenhum item encontrado</h2>
-                <p>Tente outra busca ou categoria.</p>
+                <h2>Cardapio em atualizacao</h2>
+                <p>Nenhum item disponivel no momento.</p>
             </article>
         `;
         return;
@@ -331,7 +252,7 @@ function renderHome() {
         .filter((product) => homeCategory === "todos" || product.categoria === homeCategory)
         .slice(0, 3);
 
-    renderProductList(container, featured.length ? featured : products.slice(0, 3));
+    renderProductList(container, featured);
 }
 
 function renderCatalog() {
@@ -352,6 +273,17 @@ function renderProductPage() {
     const params = new URLSearchParams(window.location.search);
     const product = getProductById(params.get("id"));
     const photo = document.querySelector("[data-product-photo]");
+
+    if (!product) {
+        document.querySelector(".product-layout").innerHTML = `
+            <article class="empty-state">
+                <h2>Produto indisponivel</h2>
+                <p>Esse item nao esta mais disponivel no cardapio.</p>
+                <a class="add-button" href="/cardapio">Voltar ao cardapio</a>
+            </article>
+        `;
+        return;
+    }
 
     nameElement.textContent = product.nome;
     document.querySelector("[data-product-description]").textContent = product.descricao;

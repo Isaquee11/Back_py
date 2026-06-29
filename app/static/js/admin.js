@@ -106,6 +106,7 @@ function renderAdminPizzas() {
         const imageClass = pizzaImageClass(pizza);
         const statusClass = pizza.disponivel ? "available" : "hidden";
         const statusText = pizza.disponivel ? "Disponivel" : "Oculta";
+        const destaqueText = pizza.destaque ? "LP" : "Fora da LP";
 
         return `
             <article class="admin-pizza-card" data-admin-pizza-id="${pizza.id}">
@@ -116,6 +117,9 @@ function renderAdminPizzas() {
                     <div class="admin-meta">
                         <span class="admin-price">${adminMoney(pizza.preco)}</span>
                         <span class="admin-status ${statusClass}">${statusText}</span>
+                        <span class="admin-status">${adminEscape(pizza.categoria || "pizza")}</span>
+                        <span class="admin-status">${destaqueText}</span>
+                        <span class="admin-status">Ordem ${Number(pizza.popularidade || 99)}</span>
                     </div>
                 </div>
                 <div class="admin-card-actions">

@@ -349,3 +349,159 @@
         width: 100%;
     }
 }
+
+/* =========================
+   ADMIN - IDENTIDADE DA MARCA
+========================= */
+
+.admin-body {
+    background: #f7f3ee;
+}
+
+.admin-topbar {
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+}
+
+.admin-nav a.active,
+.admin-heading span,
+.form-title span,
+.admin-price,
+.admin-order-top span,
+.admin-order-top strong {
+    color: #f57c00;
+}
+
+.admin-primary {
+    background: #f57c00;
+    color: #ffffff;
+}
+
+.admin-primary:hover {
+    background: #e53935;
+}
+
+.admin-secondary {
+    background: rgba(245, 124, 0, 0.12);
+    color: #f57c00;
+}
+
+.admin-danger {
+    background: #000000;
+    color: #ffffff;
+}
+
+.admin-status.available {
+    background: rgba(245, 124, 0, 0.14);
+    color: #b75b00;
+}
+
+.admin-form,
+.admin-list-panel,
+.admin-pizza-card,
+.admin-order-card {
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.admin-form input:focus,
+.admin-form textarea:focus,
+.admin-form select:focus,
+.admin-toolbar input:focus,
+.admin-toolbar select:focus,
+.admin-order-footer select:focus {
+    border-color: #f57c00;
+    box-shadow: 0 0 0 4px rgba(245, 124, 0, 0.14);
+}
+
+/* =========================
+   ADMIN - REFINO SEM GRADIENTES
+========================= */
+
+.admin-body {
+    background: #fff8f0;
+}
+
+.admin-topbar {
+    background: #ffffff;
+}
+
+.admin-form,
+.admin-list-panel,
+.admin-pizza-card,
+.admin-order-card {
+    background: #ffffff;
+    border-color: rgba(17, 17, 17, 0.1);
+}
+
+.admin-primary {
+    background: #f57c00;
+}
+
+.admin-primary:hover {
+    background: #d86d00;
+}
+
+.admin-secondary {
+    background: #ffefd9;
+    border: 1px solid #f57c00;
+    color: #111111;
+}
+
+.admin-secondary:hover {
+    background: #f57c00;
+    color: #ffffff;
+}
+
+.admin-danger {
+    background: #111111;
+}
+
+.admin-danger:hover {
+    background: #b71c1c;
+}
+
+.admin-link-button:hover {
+    color: #e53935;
+}
+
+.admin-status {
+    background: #ffefd9;
+    color: #111111;
+}
+
+.admin-status.available {
+    background: #f57c00;
+    color: #ffffff;
+}
+
+.admin-status.hidden {
+    background: #e0e0e0;
+    color: #424242;
+}
+
+.admin-nav a {
+    border-bottom: 2px solid transparent;
+    padding-bottom: 4px;
+}
+
+.admin-nav a:hover,
+.admin-nav a.active {
+    border-bottom-color: #f57c00;
+    color: #f57c00;
+}
+
+.admin-pizza-card:hover,
+.admin-order-card:hover {
+    border-color: #f57c00;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 3px solid #ff9800;
+    outline-offset: 3px;
+}

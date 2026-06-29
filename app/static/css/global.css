@@ -1486,3 +1486,483 @@ select:focus {
     }
 
 }
+
+/* =========================
+   IDENTIDADE PIZZARIA DO ISAQUE
+========================= */
+
+:root {
+    --brand-black: #000000;
+    --brand-white: #ffffff;
+    --brand-orange: #f57c00;
+    --brand-orange-light: #ff9800;
+    --brand-red: #e53935;
+    --brand-red-dark: #b71c1c;
+    --brand-gray-light: #e0e0e0;
+    --brand-gray-dark: #424242;
+    --surface: #ffffff;
+    --page-bg: #f7f3ee;
+    --text-dark: #181818;
+    --text-gray: #5f5f5f;
+    --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+body {
+    background: var(--page-bg);
+    color: var(--text-dark);
+}
+
+.promo-bar,
+.footer,
+.toast {
+    background: var(--brand-black);
+}
+
+.topbar {
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.06);
+}
+
+.brand-logo {
+    background: var(--brand-black);
+    border: 2px solid var(--brand-orange);
+    border-radius: 14px;
+    display: block;
+    height: 58px;
+    object-fit: contain;
+    padding: 4px;
+    width: 58px;
+}
+
+.brand strong,
+.page-title h1,
+.cart-header h1,
+.section-heading h2,
+.pizza-info h3,
+.order-summary h2,
+.product-info h1 {
+    color: var(--text-dark);
+}
+
+.brand small,
+.page-title p,
+.cart-header p,
+.pizza-info p,
+.product-info > p,
+.order-details,
+.benefit-card p,
+.testimonial p,
+.footer p,
+.footer li {
+    color: var(--text-gray);
+}
+
+.page-title span,
+.cart-header span,
+.section-heading span,
+.section-heading a,
+.back-link,
+.product-tag,
+.deal-card span,
+.order-top span,
+.price-row strong,
+.product-buy strong,
+.stat strong,
+.nav-links a:hover,
+.nav-links a.active {
+    color: var(--brand-orange);
+}
+
+.hero,
+.cta {
+    background:
+        radial-gradient(circle at top right, rgba(255, 152, 0, 0.22), transparent 34%),
+        linear-gradient(135deg, var(--brand-black), var(--brand-red-dark) 58%, var(--brand-orange));
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+}
+
+.hero p,
+.cta p {
+    color: rgba(255, 255, 255, 0.88);
+}
+
+.cart-button,
+.search-box button,
+.price-row button,
+.add-button,
+.checkout-button,
+.category:hover,
+.category.active,
+.status-line .done,
+.status-line .active,
+.admin-primary {
+    background: var(--brand-orange);
+    border-color: var(--brand-orange);
+    color: var(--brand-white);
+}
+
+.cart-button:hover,
+.search-box button:hover,
+.price-row button:hover,
+.add-button:hover,
+.checkout-button:hover,
+.admin-primary:hover {
+    background: var(--brand-red);
+}
+
+.cart-button span {
+    color: var(--brand-orange);
+}
+
+.btn-primary {
+    background: var(--brand-white);
+    color: var(--brand-black);
+}
+
+.btn-secondary {
+    border-color: rgba(255, 255, 255, 0.42);
+}
+
+.filter-link.active,
+.filter-link:hover,
+.quantity-control button,
+.benefit-card i {
+    background: rgba(245, 124, 0, 0.12);
+    border-color: rgba(245, 124, 0, 0.28);
+    color: var(--brand-orange);
+}
+
+.category:hover,
+.category.active {
+    color: var(--brand-white);
+}
+
+.pizza-card,
+.order-card,
+.filter-panel,
+.catalog-content,
+.order-summary,
+.cart-items,
+.benefit-card,
+.stat,
+.testimonial,
+.product-info,
+.empty-state {
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    box-shadow: var(--shadow);
+}
+
+.order-card.current {
+    border-color: var(--brand-orange);
+}
+
+input:focus,
+textarea:focus,
+select:focus,
+.coupon-box input:focus {
+    border-color: var(--brand-orange);
+    box-shadow: 0 0 0 4px rgba(245, 124, 0, 0.14);
+}
+
+.margherita,
+.calabresa,
+.portuguesa,
+.quatro-queijos,
+.frango,
+.combo,
+.bebida,
+.sobremesa {
+    background-image:
+        linear-gradient(135deg, rgba(245, 124, 0, 0.18), rgba(229, 57, 53, 0.12)),
+        var(--item-image);
+}
+
+.margherita {
+    --item-image: url("https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=900&q=80");
+}
+
+.calabresa {
+    --item-image: url("https://images.unsplash.com/photo-1594007654729-407eedc4be65?auto=format&fit=crop&w=900&q=80");
+}
+
+.portuguesa {
+    --item-image: url("https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80");
+}
+
+.quatro-queijos {
+    --item-image: url("https://images.unsplash.com/photo-1600628422019-3b3495c727ad?auto=format&fit=crop&w=900&q=80");
+}
+
+.frango {
+    --item-image: url("https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=80");
+}
+
+.combo {
+    --item-image: url("https://images.unsplash.com/photo-1593504049359-74330189a345?auto=format&fit=crop&w=900&q=80");
+}
+
+.bebida {
+    --item-image: url("https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=900&q=80");
+}
+
+.sobremesa {
+    --item-image: url("https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=900&q=80");
+}
+
+.footer-logo {
+    background: var(--brand-black);
+    border: 2px solid var(--brand-orange);
+    border-radius: 18px;
+    display: block;
+    height: 88px;
+    margin-bottom: 14px;
+    object-fit: contain;
+    padding: 6px;
+    width: 88px;
+}
+
+.discount,
+.stars {
+    color: var(--brand-orange-light);
+}
+
+.whatsapp-button {
+    background: var(--brand-red);
+    box-shadow: 0 10px 30px rgba(183, 28, 28, 0.32);
+}
+
+.whatsapp-button:hover {
+    background: var(--brand-orange);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--brand-orange);
+}
+
+/* =========================
+   REFINO VISUAL SEM GRADIENTES
+========================= */
+
+:root {
+    --brand-cream: #fff8f0;
+    --brand-cream-strong: #ffefd9;
+    --brand-ink: #111111;
+    --brand-line: rgba(17, 17, 17, 0.1);
+    --brand-hover: #d86d00;
+    --brand-focus: rgba(245, 124, 0, 0.18);
+}
+
+body {
+    background: var(--brand-cream);
+}
+
+.topbar {
+    background: var(--brand-white);
+    border-bottom: 1px solid var(--brand-line);
+}
+
+.brand-logo {
+    background: var(--brand-ink);
+    border-color: var(--brand-orange);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+.hero {
+    background: var(--brand-ink);
+    border: 3px solid var(--brand-orange);
+    color: var(--brand-white);
+}
+
+.hero h1,
+.hero .tag,
+.hero p {
+    color: var(--brand-white);
+}
+
+.tag {
+    background: var(--brand-red);
+    border: 0;
+    color: var(--brand-white);
+}
+
+.deal-card {
+    background: var(--brand-white);
+    border: 2px solid var(--brand-orange);
+    color: var(--brand-ink);
+}
+
+.deal-card span,
+.deal-card strong {
+    color: var(--brand-ink);
+}
+
+.deal-card p {
+    color: var(--brand-gray-dark);
+}
+
+.search-box {
+    border: 2px solid var(--brand-orange);
+}
+
+.cart-button,
+.search-box button,
+.price-row button,
+.add-button,
+.checkout-button,
+.admin-primary {
+    background: var(--brand-orange);
+    color: var(--brand-white);
+}
+
+.cart-button:hover,
+.search-box button:hover,
+.price-row button:hover,
+.add-button:hover,
+.checkout-button:hover,
+.admin-primary:hover {
+    background: var(--brand-hover);
+    color: var(--brand-white);
+}
+
+.btn-primary {
+    background: var(--brand-orange);
+    color: var(--brand-white);
+}
+
+.btn-primary:hover {
+    background: var(--brand-hover);
+    color: var(--brand-white);
+}
+
+.btn-secondary {
+    background: transparent;
+    border: 2px solid var(--brand-orange);
+    color: var(--brand-white);
+}
+
+.btn-secondary:hover {
+    background: var(--brand-orange);
+    color: var(--brand-white);
+}
+
+.nav-links a {
+    border-bottom: 2px solid transparent;
+    padding-bottom: 4px;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+    border-bottom-color: var(--brand-orange);
+    color: var(--brand-orange);
+}
+
+.category,
+.filter-link {
+    border: 1px solid var(--brand-line);
+}
+
+.category:hover,
+.category.active,
+.filter-link:hover,
+.filter-link.active {
+    background: var(--brand-orange);
+    border-color: var(--brand-orange);
+    color: var(--brand-white);
+}
+
+.pizza-card,
+.order-card,
+.filter-panel,
+.catalog-content,
+.order-summary,
+.cart-items,
+.benefit-card,
+.stat,
+.testimonial,
+.product-info,
+.empty-state {
+    background: var(--brand-white);
+}
+
+.pizza-card:hover {
+    border-color: var(--brand-orange);
+    transform: translateY(-6px);
+}
+
+.margherita,
+.calabresa,
+.portuguesa,
+.quatro-queijos,
+.frango,
+.combo,
+.bebida,
+.sobremesa {
+    background-image: var(--item-image);
+}
+
+.quantity-control button {
+    background: var(--brand-cream-strong);
+    border-color: var(--brand-orange);
+    color: var(--brand-ink);
+}
+
+.quantity-control button:hover {
+    background: var(--brand-orange);
+    color: var(--brand-white);
+}
+
+.quantity-control .remove-button:hover,
+.back-link:hover,
+.section-heading a:hover {
+    color: var(--brand-red);
+}
+
+.benefit-card i {
+    background: var(--brand-cream-strong);
+    color: var(--brand-orange);
+}
+
+.cta {
+    background: var(--brand-red-dark);
+    border: 3px solid var(--brand-orange);
+    color: var(--brand-white);
+}
+
+.cta h2,
+.cta p {
+    color: var(--brand-white);
+}
+
+.footer {
+    background: var(--brand-ink);
+}
+
+.footer a:hover {
+    color: var(--brand-orange-light);
+}
+
+.whatsapp-button {
+    background: var(--brand-red);
+}
+
+.whatsapp-button:hover {
+    background: var(--brand-orange);
+}
+
+input:focus,
+textarea:focus,
+select:focus,
+.coupon-box input:focus {
+    border-color: var(--brand-orange);
+    box-shadow: 0 0 0 4px var(--brand-focus);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--brand-orange-light);
+    outline-offset: 3px;
+}
